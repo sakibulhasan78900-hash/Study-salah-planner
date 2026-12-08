@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17233d">
+<title>My Study & Salah Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#10182b;--panel:#1a2742;--panel2:#223454;--line:#394d70;--text:#f5f3ee;--muted:#c2cbe0;--blue:#9fc5ff;--gold:#f3d18a;--lav:#c7b8ff}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 13px 38px;background:radial-gradient(ellipse at 50% -10%,#3c527e 0,#17233d 42%,#0e1628 100%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+main{max-width:740px;margin:auto}
+.hero{position:relative;overflow:hidden;padding:23px 19px 20px;border-radius:24px;border:1px solid #52688f;background:linear-gradient(135deg,#293d64,#1b2c4d 65%,#263653);box-shadow:0 14px 34px #0005}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.6px}
+h1{font-size:25px;margin:8px 0 6px}.desc{font-size:13px;line-height:1.75;color:var(--muted);max-width:82%}
+.date-row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:16px}
+input[type=date]{background:#14213a;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+.book-scene{position:absolute;right:15px;top:24px;width:112px;height:100px;display:grid;place-items:center;perspective:500px}
+.book{position:relative;width:82px;height:57px;animation:float 3s ease-in-out infinite;transform-style:preserve-3d;filter:drop-shadow(0 10px 8px #080f20aa)}
+.book:before,.book:after{content:"";position:absolute;top:0;width:39px;height:54px;background:linear-gradient(145deg,#fff7df,#d9e5ff);border:2px solid #c5d3ed}
+.book:before{left:2px;border-radius:5px 2px 3px 7px;transform:rotateY(12deg);transform-origin:right}
+.book:after{right:2px;border-radius:2px 5px 7px 3px;transform:rotateY(-12deg);transform-origin:left}
+.spine{position:absolute;z-index:2;left:39px;top:2px;height:53px;width:4px;border-radius:4px;background:#7d9acb}
+.spark{position:absolute;color:#f6d88d;font-size:18px;animation:twinkle 2s ease-in-out infinite}
+.s1{left:4px;top:3px}.s2{right:0;top:17px;animation-delay:.7s}.s3{right:15px;bottom:0;animation-delay:1.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.stat{background:#14213a;border:1px solid #40577f;border-radius:13px;text-align:center;padding:11px 5px}
+.stat b{display:block;color:var(--blue);font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.track{height:10px;background:#111d33;border:1px solid #40577f;border-radius:20px;overflow:hidden;margin-top:12px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#8cbcff,#c7b8ff,#f3d18a);transition:width .25s}
+.quote{margin-top:14px;padding:11px 13px;border-left:3px solid var(--gold);background:#172744aa;border-radius:0 11px 11px 0;color:#f7e8c4;font-size:13px;line-height:1.6}
+.card{margin:14px 0;padding:16px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(150deg,#202f4d,#182640);box-shadow:0 8px 22px #0003}
+h2{font-size:18px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 11px;line-height:1.65}
+.checkrow{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-top:1px solid #354968}
+.checkrow:first-of-type{border-top:0}.checkrow input[type=checkbox]{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+.checkrow strong{display:block;font-size:14px}.checkrow small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:3px}
+.prayers{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
+.prayer{display:flex;align-items:center;gap:9px;border:1px solid #465b80;background:#263958;padding:12px;border-radius:12px;font-weight:650}
+.prayer input{width:19px;height:19px;accent-color:var(--gold)}
+.goal{display:grid;grid-template-columns:22px minmax(0,1fr) 38px;gap:8px;align-items:center;margin:9px 0}
+.goal input[type=checkbox]{width:19px;height:19px;accent-color:var(--gold)}
+.goal input[type=text]{width:100%;min-width:0;background:#14213a;color:var(--text);border:1px solid #465b80;border-radius:10px;padding:11px;font:inherit;font-size:13px}
+.goal input[type=text]::placeholder{color:#aebbd2}
+.remove{padding:8px 0;background:#3a2a42;border-color:#70516e;color:#f3d8ef;font-size:17px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{background:#293e63;border:1px solid #5875a3;color:var(--text);padding:10px 13px;border-radius:10px;font:inherit;font-size:13px}
+button.primary{background:#3a5c8c;border-color:#87a9db}
+button:active{transform:scale(.98)}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+footer{text-align:center;color:#aebbd2;font-size:11px;padding:14px;line-height:1.7}
+@media(max-width:430px){h1{font-size:22px}.desc{max-width:75%;font-size:12px}.book-scene{right:7px;top:35px;transform:scale(.83)}.card{padding:14px}.prayers{gap:7px}.prayer{padding:10px 8px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.book,.spark{animation:none}}
+</style>
+</head>
+<body><main>
+<section class="hero">
+<div class="kicker">YOUR DAILY STUDY SPACE</div>
+<div class="book-scene" aria-hidden="true"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><div class="book"><div class="spine"></div></div></div>
+<h1>My Study & Salah Planner</h1>
+<div class="desc">একটু একটু করে এগিয়ে যাও। আজকের চেষ্টা তোমাকে আগামী দিনের লক্ষ্যের আরও কাছে নিয়ে যাবে।</div>
+<div class="date-row"><label for="date">আজকের তারিখ</label><input id="date" type="date"></div>
+<div class="stats">
+ <div class="stat"><b id="completed">0/14</b><span>কাজ সম্পন্ন</span></div>
+ <div class="stat"><b id="percent">0%</b><span>আজকের অগ্রগতি</span></div>
+ <div class="stat"><b id="prayerCount">0/5</b><span>নামাজ আদায়</span></div>
+</div>
+<div class="track"><div class="fill" id="progress"></div></div>
+<div class="quote" id="quote">“আজকের অধ্যবসায়ই আগামী দিনের সাফল্যের ভিত্তি।”</div>
+</section>
+
+<section class="card">
+<h2>📚 Focus Challenge</h2><p class="hint">মনোযোগ ধরে রাখার অভ্যাসগুলো শেষ হলে টিক দাও।</p>
+<label class="checkrow"><input type="checkbox" data-id="f1"><span><strong>পড়ার সময় ফোন দূরে রাখব</strong><small>পড়ার টেবিলে শুধু প্রয়োজনীয় বই ও খাতা রাখব।</small></span></label>
+<label class="checkrow"><input type="checkbox" data-id="f2"><span><strong>নির্ধারিত সময় ছাড়া Facebook ও Instagram খুলব না</strong><small>দিনে নির্দিষ্ট বিরতিতে সীমিত সময় ব্যবহার করব।</small></span></label>
+<label class="checkrow"><input type="checkbox" data-id="f3"><span><strong>বিরতির সময় অযথা স্ক্রল করব না</strong><small>পানি খাব, একটু হাঁটব বা চোখকে বিশ্রাম দেব।</small></span></label>
+<label class="checkrow"><input type="checkbox" data-id="f4"><span><strong>সময়মতো ঘুম ও বিশ্রাম নেব</strong><small>সুস্থ শরীর ও সতেজ মনই ভালো পড়াশোনার সঙ্গী।</small></span></label>
+</section>
+
+<section class="card">
+<h2>🕌 পাঁচ ওয়াক্ত নামাজ</h2><p class="hint">নামাজ আদায় করার পর সংশ্লিষ্ট ঘরে টিক দাও।</p>
+<div class="prayers">
+<label class="prayer"><input type="checkbox" data-id="p1"> ফজর</label>
+<label class="prayer"><input type="checkbox" data-id="p2"> যোহর</label>
+<label class="prayer"><input type="checkbox" data-id="p3"> আসর</label>
+<label class="prayer"><input type="checkbox" data-id="p4"> মাগরিব</label>
+<label class="prayer"><input type="checkbox" data-id="p5"> এশা</label>
+</div>
+</section>
+
+<section class="card">
+<h2>🎯 আমার আজকের To-do List</h2>
+<p class="hint">যতগুলো পড়ার লক্ষ্য দরকার, “+ নতুন লক্ষ্য” চাপ দিয়ে ততগুলো ঘর যোগ করো।</p>
+<div id="goals"></div>
+<div class="buttons"><button class="primary" id="addGoal">＋ নতুন লক্ষ্য যোগ করো</button><button id="save">আজকের অগ্রগতি সেভ</button><button id="reset">আজকের টিক রিসেট</button></div>
+<p class="note" id="status">তোমার লক্ষ্য, টিক ও অগ্রগতি তারিখ অনুযায়ী এই ব্রাউজারে সংরক্ষিত হবে।</p>
+</section>
+<footer>“বড় স্বপ্ন পূরণ হয় প্রতিদিনের ছোট ছোট কাজ দিয়ে।”<br>নিজের গতিতে এগিয়ে যাও—থেমে যেও না।</footer>
+</main>
+<script>
+(function(){
+ const dateEl=document.getElementById('date'), goalsEl=document.getElementById('goals');
+ const fixedChecks=Array.from(document.querySelectorAll('input[type="checkbox"][data-id]'));
+ const quotes=['“আজকের অধ্যবসায়ই আগামী দিনের সাফল্যের ভিত্তি।”','“এক পৃষ্ঠা করে পড়লেও, প্রতিদিন এগিয়ে যাওয়া জরুরি।”','“মনোযোগী এক ঘণ্টা, অমনোযোগী অনেক ঘণ্টার চেয়ে মূল্যবান।”','“নিজের সঙ্গে প্রতিযোগিতা করো—গতকালের চেয়ে আজ একটু ভালো হও।”'];
+ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ if(!dateEl.value)dateEl.value=today();
+ function key(){return 'study-salah-v4-'+dateEl.value}
+ function allChecks(){return fixedChecks.concat(Array.from(goalsEl.querySelectorAll('input[type="checkbox"]')))}
+ function update(){
+  const checks=allChecks(),done=checks.filter(x=>x.checked).length,total=checks.length;
+  const prayers=fixedChecks.filter(x=>/^p[1-5]$/.test(x.dataset.id)&&x.checked).length;
+  document.getElementById('completed').textContent=done+'/'+total;
+  document.getElementById('percent').textContent=(total?Math.round(done*100/total):0)+'%';
+  document.getElementById('prayerCount').textContent=prayers+'/5';
+  document.getElementById('progress').style.width=(total?done*100/total:0)+'%';
+ }
+ function renderGoals(items){
+  goalsEl.innerHTML='';
+  (items||[]).forEach((item,i)=>{
+   const row=document.createElement('div');row.className='goal';
+   const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!item.done;cb.setAttribute('aria-label','লক্ষ্য সম্পন্ন');
+   const field=document.createElement('input');field.type='text';field.placeholder='লক্ষ্য '+(i+1)+' — নিজের পড়ার লক্ষ্য লিখো';field.value=item.text||'';
+   const del=document.createElement('button');del.type='button';del.className='remove';del.textContent='×';del.title='এই লক্ষ্য মুছুন';
+   cb.addEventListener('change',()=>save(false));field.addEventListener('input',()=>save(false));
+   del.addEventListener('click',()=>{const arr=readGoals();arr.splice(i,1);renderGoals(arr);save(false)});
+   row.append(cb,field,del);goalsEl.append(row);
+  });
+ }
+ function readGoals(){return Array.from(goalsEl.querySelectorAll('.goal')).map(row=>({done:row.querySelector('input[type=checkbox]').checked,text:row.querySelector('input[type=text]').value}))}
+ function save(message){
+  const data={checks:{},goals:readGoals()};
+  fixedChecks.forEach(box=>data.checks[box.dataset.id]=box.checked);
+  try{localStorage.setItem(key(),JSON.stringify(data))}catch(e){}
+  update();if(message)document.getElementById('status').textContent='সেভ হয়েছে ✓ আজকের অগ্রগতি সংরক্ষিত হয়েছে।';
+ }
+ function load(){
+  let data={checks:{},goals:[{text:''},{text:''},{text:''},{text:''},{text:''}]};
+  try{const stored=localStorage.getItem(key());if(stored)data=JSON.parse(stored)}catch(e){}
+  fixedChecks.forEach(box=>box.checked=!!(data.checks&&data.checks[box.dataset.id]));
+  renderGoals(Array.isArray(data.goals)?data.goals:[{text:''},{text:''},{text:''},{text:''},{text:''}]);
+  update();
+ }
+ fixedChecks.forEach(box=>box.addEventListener('change',()=>save(false)));
+ document.getElementById('addGoal').addEventListener('click',()=>{const arr=readGoals();arr.push({text:'',done:false});renderGoals(arr);save(false);goalsEl.lastElementChild?.scrollIntoView({behavior:'smooth',block:'nearest'})});
+ document.getElementById('save').addEventListener('click',()=>save(true));
+ document.getElementById('reset').addEventListener('click',()=>{if(confirm('এই তারিখের সব টিক ও লক্ষ্য মুছে ফেলবে?')){fixedChecks.forEach(box=>box.checked=false);renderGoals([{text:''},{text:''},{text:''},{text:''},{text:''}]);save(true)}});
+ dateEl.addEventListener('change',load);
+ document.getElementById('quote').textContent=quotes[new Date().getDate()%quotes.length];
+ load();
+})();
+</script></body></html>
